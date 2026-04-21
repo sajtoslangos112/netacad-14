@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Szállítási réteg – Tanuló vázlat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 p-6">
+  <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-2xl p-8 space-y-8">
+
+    <h1 class="text-3xl font-bold text-center">Szállítási réteg</h1>
+
+    <!-- Alapok -->
+    <section>
+      <h2 class="text-xl font-semibold mb-2">📌 Alapfogalom</h2>
+      <ul class="list-disc ml-6 space-y-1">
+        <li>Kapcsolat az alkalmazási és hálózati réteg között</li>
+        <li>Végpontok közötti kommunikáció biztosítása</li>
+        <li>Adatok szegmensekre bontása és újraösszeállítása</li>
+        <li>Megbízhatóság és sorrendtartás kezelése</li>
+      </ul>
+    </section>
+
+    <!-- TCP -->
+    <section>
+      <h2 class="text-xl font-semibold mb-2">🔵 TCP (Transmission Control Protocol)</h2>
+      <div class="space-y-2">
+        <p class="font-medium">Tulajdonságok:</p>
+        <ul class="list-disc ml-6 space-y-1">
+          <li>Kapcsolatorientált (3-way handshake)</li>
+          <li>Megbízható adatátvitel</li>
+          <li>Sorrendtartó kézbesítés</li>
+          <li>Újraküldi az elveszett csomagokat</li>
+          <li>Adatfolyam-vezérlés</li>
+        </ul>
+
+        <p class="font-medium mt-3">Fejléc mezők:</p>
+        <ul class="list-disc ml-6 space-y-1">
+          <li>Forrás- és célport</li>
+          <li>Sorszám, nyugtázás</li>
+          <li>Ablakméret</li>
+          <li>Vezérlő bitek (SYN, ACK, FIN stb.)</li>
+        </ul>
+
+        <p class="font-medium mt-3">Példák:</p>
+        <p class="ml-6">HTTP, FTP, SMTP, Telnet</p>
+      </div>
+    </section>
+
+    <!-- UDP -->
+    <section>
+      <h2 class="text-xl font-semibold mb-2">🟢 UDP (User Datagram Protocol)</h2>
+      <div class="space-y-2">
+        <p class="font-medium">Tulajdonságok:</p>
+        <ul class="list-disc ml-6 space-y-1">
+          <li>Kapcsolat nélküli</li>
+          <li>Nem megbízható (nincs újraküldés)</li>
+          <li>Nincs sorrendtartás</li>
+          <li>Gyors és alacsony overhead</li>
+        </ul>
+
+        <p class="font-medium mt-3">Fejléc mezők:</p>
+        <ul class="list-disc ml-6 space-y-1">
+          <li>Forrás- és célport</li>
+          <li>Hossz</li>
+          <li>Ellenőrző összeg</li>
+        </ul>
+
+        <p class="font-medium mt-3">Példák:</p>
+        <p class="ml-6">DNS, DHCP, VoIP, streaming</p>
+      </div>
+    </section>
+
+    <!-- Portok -->
+    <section>
+      <h2 class="text-xl font-semibold mb-2">🔌 Portszámok</h2>
+      <ul class="list-disc ml-6 space-y-1">
+        <li>0–65535 tartomány</li>
+        <li><strong>Ismert portok:</strong> 0–1023</li>
+        <li><strong>Regisztrált portok:</strong> 1024–49151</li>
+        <li><strong>Dinamikus portok:</strong> 49152–65535</li>
+        <li>Socket = IP-cím + port</li>
+      </ul>
+    </section>
+
+    <!-- TCP folyamat -->
+    <section>
+      <h2 class="text-xl font-semibold mb-2">🔄 TCP kommunikáció folyamata</h2>
+      <ol class="list-decimal ml-6 space-y-1">
+        <li>Kapcsolat létrehozása (3-way handshake: SYN, SYN-ACK, ACK)</li>
+        <li>Adatátvitel (szegmensek küldése)</li>
+        <li>Kapcsolat bontása (FIN, ACK)</li>
+      </ol>
+    </section>
+
+    <!-- Megbízhatóság -->
+    <section>
+      <h2 class="text-xl font-semibold mb-2">✅ Megbízhatóság és szabályozás</h2>
+      <ul class="list-disc ml-6 space-y-1">
+        <li>Sorszámok az adatok sorrendjéhez</li>
+        <li>Nyugtázás (ACK)</li>
+        <li>Újraküldés elveszett csomagoknál</li>
+        <li>Csúszóablakos forgalomszabályozás</li>
+        <li>Szelektív nyugtázás (SACK)</li>
+      </ul>
+    </section>
+
+    <!-- UDP működés -->
+    <section>
+      <h2 class="text-xl font-semibold mb-2">⚡ UDP kommunikáció</h2>
+      <ul class="list-disc ml-6 space-y-1">
+        <li>Datagramok függetlenül haladnak</li>
+        <li>Eltérő útvonalon érkezhetnek</li>
+        <li>Alkalmazás kezeli a sorrendet</li>
+        <li>Gyors, de nem garantált kézbesítés</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>
